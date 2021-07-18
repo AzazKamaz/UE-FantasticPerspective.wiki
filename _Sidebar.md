@@ -1,0 +1,17 @@
+## Table of content:
+- [Getting started](#getting-started)
+  - [Installation](#installation)
+  - [Project setup](#project-setup)
+  - [Basic example](#basic-example)
+- [Basic plugin usage](#basic-plugin-usage)
+  - [Ways to apply settings](#ways-to-apply-settings)
+  - [Modifying settings via code](#modifying-settings-via-code)
+- [Available settings](#available-settings) - WIP
+- [Scene capture 2d](#scene-capture-2d)
+- [Cinematic](#cinematic)
+  - [Sequencer](#sequencer)
+  - [Movie Render Queue](#movie-render-queue)
+- [Dynamic settings applying](#dynamic-settings-applying) - WIP
+- [Using volumes (like post process)](#using-volumes) - WIP
+- [NVIDIA Ansel support](#nvidia-ansel-support)
+- [Changelog](#changelog) - WIP
