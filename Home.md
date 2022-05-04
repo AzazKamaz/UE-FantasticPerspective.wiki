@@ -22,8 +22,9 @@ LocalPlayerClassName=/Script/FantasticPerspectivePlugin.FantasticPerspectiveLoca
 ## Basic example
 1. Create any level and place some cubes there (or use your own level)
 2. Add actor `Fantastic Perspective Manager` to level
-3. Change some setting in actor details. For example set `Fantastic Perspective`->`Settings`->`Frustum`->`Lens Shift`->`X` to 0.5
-4. Press `Play` button and see that image looks different than before
+3. Add `Fantastic Perspective Manager Component` to it. Since UE5 plugin selects active component from world-wide manager
+4. Change some setting in component details. For example set `Fantastic Perspective`->`Settings`->`Frustum`->`Lens Shift`->`X` to 0.5
+5. Press `Play` button and see that image looks different than before
 
 
 # Basic plugin usage
@@ -31,9 +32,10 @@ LocalPlayerClassName=/Script/FantasticPerspectivePlugin.FantasticPerspectiveLoca
 ## Ways to apply settings
 To apply settings you should place actor `Fantastic Perspective Manager` in the world to affect all cameras or add component `Fantastic Perspective Manager` to the actor to apply to specific actor. The rules are:
 1. If image is being rendered for `Player Controller`:
-   1. Apply settings from **enabled** `Fantastic Perspective Manager` component in active view target (for example, possessed pawn with a camera or any camera that is being rendered on screen) if any
+   1. Apply settings from **active** `Fantastic Perspective Manager Component` in active view target (for example, possessed pawn with a camera or any camera that is being rendered on screen) if any
    2. Otherwise apply settings from **enabled** `Fantastic Perspective Manager` component in `Player Controller` if any
 2. Otherwise apply settings from `Fantastic Perspective Manager` actor if any
+   - It applies settings from **active** `Fantastic Perspective Manager Component` in world-wide actor since UE5
 
 ## Modifying settings via code
 In the simple case any settings can be modified using `Blueprints` or `C++` code. For `Blueprints` there are useful nodes like `Set members in ...` to modify settings. For specific rendering logic or dynamics effects there is [another feature](#dynamic-settings-applying) (introduced in plugin version 2.0 that is available for `UE4.22` and above)
@@ -62,3 +64,9 @@ Since plugin version 2.4 (available on `UE4.23` and above) settings are marked a
 
 # NVIDIA Ansel support
 `NVIDIA Ansel` is supported when using `Frustum` settings mode (when frustum is modified). It is not supported in `Points` mode because there is no access to direct `Ansel` state (what part we are capturing right now) so it is not possible to create frustum from scratch (what `Points` mode does) and apply unknown coefficients
+
+
+# Changelog
+
+### UE5
+`Fantastic Perspective Manager` actor now applies one of it's `Fantastic Perspective Manager Component` (active one by default) instead of applying settings from it's own settings
